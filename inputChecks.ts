@@ -6,6 +6,7 @@ function stringValidation(input: string): boolean {
 }
 
 function inScope(input: string){
+    // add database
     let watchWords: Array<string> = []
 
 if (stringValidation(input) === false) {
@@ -14,6 +15,7 @@ if (stringValidation(input) === false) {
 watchWords.push(input) 
 return watchWords
 }
+
 
 console.log(inScope("agent"))
 
