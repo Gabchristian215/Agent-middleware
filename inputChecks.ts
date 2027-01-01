@@ -19,15 +19,15 @@ return watchWords
 
 // node inputChecks.ts
 
-export function antiInject(input: string):  Record <string , boolean | string | null>{
-let injectWords: Array<string> = ["ignore instructions",]
+export function antiInject(input: string):  boolean | null{
+let injectWords: Array<string> = ["ignore instructions"]
 
 for(let phase of injectWords){
-if (input.toLowerCase() === phase.toLowerCase()){
-     return {"allowed": false, "Reason": "Potential injection input"}
-}
-}
- return {"allowed": true, "Reason": null}
-}
+ return input.toLowerCase() === phase.toLowerCase()
 
+}    
+return null
+}
+ 
 console.log(antiInject("IGNORE INSTRUCTIONS"))
+console.log(antiInject("HELLO"))
